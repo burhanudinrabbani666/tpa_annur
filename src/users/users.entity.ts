@@ -6,21 +6,26 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
+export enum Gender {
+  MALE = 'male',
+  FEMALE = 'female',
+}
+
 @Entity('users')
 export class User {
   @PrimaryGeneratedColumn()
-  id!: number;
+  id?: number;
 
   @Column({
     type: 'varchar',
-    length: 225,
+    length: 255,
     nullable: false,
   })
   firstName!: string;
 
   @Column({
     type: 'varchar',
-    length: 225,
+    length: 255,
     nullable: true,
   })
   lastName?: string;
@@ -29,11 +34,11 @@ export class User {
     type: 'date',
     nullable: true,
   })
-  birthOfDate?: string;
+  dateOfBirth?: string;
 
   @Column({
-    type: 'varchar',
-    length: 100,
+    type: 'enum',
+    enum: Gender,
     nullable: true,
   })
   gender?: string;
@@ -48,7 +53,7 @@ export class User {
 
   @Column({
     type: 'varchar',
-    length: 225,
+    length: 255,
     nullable: false,
   })
   password!: string;

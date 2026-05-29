@@ -4,7 +4,7 @@ export const signUpSchema = z.object({
   firstName: z.string().min(3).max(100),
   lastName: z.string().min(3).max(100).optional().nullable(),
   dateOfBirth: z.iso.date().min(3).max(100).optional(),
-  gender: z.string().min(3).max(100).optional(),
+  gender: z.enum(['MALE', 'FEMALE']).optional(),
   email: z.email().min(3).max(100),
   password: z
     .string()
