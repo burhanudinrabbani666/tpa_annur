@@ -8,6 +8,7 @@ import { User } from '../users.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { customErrorResponse } from '../../common/error/errorResponse';
 import { MESSAGE401, MESSAGE500 } from '../../common/error/errorMessage';
+import { getReasonPhrase, StatusCodes } from 'http-status-codes';
 
 @Injectable()
 export class GetUserProviders {

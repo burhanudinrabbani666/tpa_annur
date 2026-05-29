@@ -5,6 +5,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Exclude } from 'class-transformer';
 
 export enum Gender {
   MALE = 'male',
@@ -51,6 +52,7 @@ export class User {
   })
   email!: string;
 
+  @Exclude()
   @Column({
     type: 'varchar',
     length: 255,

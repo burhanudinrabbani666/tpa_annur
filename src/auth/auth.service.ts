@@ -13,6 +13,7 @@ import { customErrorResponse } from '../common/error/errorResponse';
 import { MESSAGE401 } from '../common/error/errorMessage';
 import { User } from '../users/users.entity';
 import { JwtPayloadInterface } from './interface/jwt.interface';
+import { getReasonPhrase, StatusCodes } from 'http-status-codes';
 
 @Injectable()
 export class AuthService {
@@ -58,10 +59,14 @@ export class AuthService {
     return { accessToken };
   }
 
-  public async whoami(userJwt: JwtPayloadInterface | undefined): Promise<User> {
+  public async whoami(userJwt: JwtPayloadInterface | undefined) {
     if (!userJwt)
       throw new UnauthorizedException(customErrorResponse(401, MESSAGE401));
-
-    return await this.userService.getUserByEmail(userJwt.email);
+    const user = await this.userService.getUserByEmail(userJwt.email);
+    return {
+      code: StatusCodes.OK,
+      status: getReasonPhrase(200),
+      data: [user],
+    };
   }
 }

@@ -1,10 +1,12 @@
 import {
   Body,
+  ClassSerializerInterceptor,
   Controller,
   Get,
   HttpCode,
   Post,
   Request,
+  UseInterceptors,
   UsePipes,
 } from '@nestjs/common';
 
@@ -36,6 +38,7 @@ export class AuthController {
   }
 
   @Get('me')
+  @UseInterceptors(ClassSerializerInterceptor)
   public whoami(@Request() req: RequestExpress) {
     const { userJwt } = req;
     return this.authService.whoami(userJwt);
