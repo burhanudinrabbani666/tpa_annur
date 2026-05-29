@@ -1,7 +1,9 @@
 import { Body, Controller, HttpCode, Post, UsePipes } from '@nestjs/common';
+
 import { type SignUpDto, signUpSchema } from './dtos/sign-up.dto';
 import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import { AuthService } from './auth.service';
+import { type SignInDto, signInSchema } from './dtos/sign-in.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -12,5 +14,12 @@ export class AuthController {
   @UsePipes(new ZodValidationPipe(signUpSchema))
   public signUp(@Body() signUpDto: SignUpDto) {
     return this.authService.signUp(signUpDto);
+  }
+
+  @Post('sign-in')
+  @HttpCode(200)
+  @UsePipes(new ZodValidationPipe(signInSchema))
+  public signIn(@Body() signInDto: SignInDto) {
+    return this.authService.signIn(signInDto);
   }
 }

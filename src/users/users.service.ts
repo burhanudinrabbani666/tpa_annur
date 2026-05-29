@@ -4,6 +4,7 @@ import { User } from './users.entity';
 import { SignUpDto } from '../auth/dtos/sign-up.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserProviders } from './providers/create-user.providers';
+import { GetUserProviders } from './providers/get-user.providers';
 
 @Injectable()
 export class UsersService {
@@ -17,10 +18,19 @@ export class UsersService {
     /**
      * Inject createUserProviders
      */
-    private createUserProviders: CreateUserProviders,
+    private readonly createUserProviders: CreateUserProviders,
+
+    /**
+     * Inject getUserByEmailProviders
+     */
+    private readonly getUserByEmailProviders: GetUserProviders,
   ) {}
 
   public createUser(SignUpDto: SignUpDto) {
     return this.createUserProviders.createUser(SignUpDto);
+  }
+
+  public async getUserByEmail(email: string): Promise<User> {
+    return await this.getUserByEmailProviders.getUser(email);
   }
 }
