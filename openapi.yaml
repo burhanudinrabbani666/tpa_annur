@@ -33,6 +33,13 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SingUpRequestBody'
+            example:
+              firstName: Burhanudin
+              lastName: Rabbani
+              dateOfBirth: 2002-11-14
+              gender: male
+              email: burhan1234@example.com
+              password: Bani1234*
 
       responses:
         '201':
@@ -101,6 +108,9 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SingInRequestBody'
+            example:
+              email: burhan1234@example.com
+              password: Bani1234*
 
       responses:
         '200':
@@ -175,7 +185,7 @@ components:
 
         dateOfBirth:
           type: string
-          format: date-time
+          format: date
           minLength: 3
           maxLength: 100
 
@@ -183,6 +193,9 @@ components:
           type: string
           minLength: 3
           maxLength: 100
+          enum:
+            - male
+            - female
 
         email:
           type: string

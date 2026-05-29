@@ -4,6 +4,7 @@ import {
   Inject,
   Injectable,
   InternalServerErrorException,
+  RequestTimeoutException,
 } from '@nestjs/common';
 import { SignUpDto } from '../../auth/dtos/sign-up.dto';
 import { HashingProviders } from '../../auth/providers/hashing.providers';
@@ -50,12 +51,13 @@ export class CreateUserProviders {
           customErrorResponse(409, 'Email already used'),
         );
       }
+
       if (
         error instanceof QueryFailedError &&
         // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         (error as any).code === '57014'
       ) {
-        throw new ConflictException(customErrorResponse(408, MESSAGE408));
+        throw new RequestTimeoutException(customErrorResponse(408, MESSAGE408));
       }
 
       throw new InternalServerErrorException(
