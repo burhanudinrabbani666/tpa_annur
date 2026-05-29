@@ -1,0 +1,202 @@
+openapi: 3.0.2
+
+info:
+  title: TPA Annur API
+  version: 1.0.0
+  description: Restful API for Managing Student Progress in TPA Annur Budur.
+  termsOfService: http://localhost:3000
+  contact:
+    name: Burhanudin Rabbani
+    url: https://www.burhanudin.com
+    email: burhaudinrabbani666@gmail.com
+  license:
+    name: Apache 2.0
+    url: http://localhost:3000
+
+servers:
+  - url: http://localhost:3000
+    description: for development
+
+paths:
+  /auth/sign-up:
+    post:
+      summary: Sign up new user
+      description: Create new User with email and password. Email should be unique for database and using strong password, password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+      tags:
+        - Auth
+      operationId: signupV1
+
+      requestBody:
+        description: signup
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequestBody'
+
+      responses:
+        '201':
+          description: Success create new user and return accessToken
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSuccessResponse'
+
+        '400':
+          description: Bad Request. email or password not valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 400
+                status: BAD REQUEST.
+                message: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+        '408':
+          description: Request Time Out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 408
+                status: request time out.
+                message: Sorry, the connection timed out.  Please check your internet and try again.
+
+        '409':
+          description: Conflict Unique field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 409
+                status: CONFLICT.
+                message: Email already used
+
+        '500':
+          description: Internal server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 500
+                status: INTERNAL SERVER ERROR.
+                message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
+
+  /auth/sign-in:
+    post:
+      summary: Sign in users
+      description: Sign in user with valid email and password
+      tags:
+        - Auth
+      operationId: signinV1
+
+      requestBody:
+        description: signin
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthRequestBody'
+
+      responses:
+        '200':
+          description: Success user sign in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSuccessResponse'
+
+        '400':
+          description: Bad Request. Invalid email or password.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 400
+                status: BAD REQUEST.
+                message: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+        '401':
+          description: Unauthorized. Invalid email and password.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 401
+                status: UNAUTHORIZED.
+                message: Authentication failed. Please check your details and try again.
+
+        '408':
+          description: Request Time Out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 408
+                status: request time out.
+                message: Sorry, the connection timed out.  Please check your internet and try again.
+
+        '500':
+          description: Internal server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 500
+                status: INTERNAL SERVER ERROR.
+                message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
+
+components:
+  schemas:
+    AuthRequestBody:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 5
+          maxLength: 100
+
+        password:
+          type: string
+          format: password
+          minLength: 5
+          maxLength: 100
+          pattern: /^((?=.*[A-Za-z])(?=.*\d))(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/
+          description: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+    AuthSuccessResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+          format: JWT
+          example: 123jbuandw.biqa812vawdaw
+
+    ErrorMessage:
+      required:
+        - code
+        - status
+        - message
+      type: object
+      properties:
+        code:
+          type: number
+          description: HTTP status code
+          example: 400
+        status:
+          type: string
+          description: HTTP status code description
+          example: BAD REQUEST.
+        message:
+          type: string
+          description: cause error and message
+          example: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
