@@ -13,8 +13,8 @@ import { JwtModule } from '@nestjs/jwt';
   controllers: [AuthController],
   providers: [
     AuthService,
-    { provide: HashingProviders, useClass: BcryptProviders },
     JwtProvider,
+    { provide: HashingProviders, useClass: BcryptProviders },
   ],
   imports: [
     forwardRef(() => UsersModule),

@@ -17,14 +17,19 @@ servers:
   - url: http://localhost:3000
     description: for development
 
+security:
+  - JwtToken: []
+
 paths:
   /auth/sign-up:
     post:
-      summary: Sign up new user
-      description: Create new User with email and password. Email should be unique for database and using strong password, password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+      summary: Sign up
+      description: Register a new user account with a unique email address and a strong password.
       tags:
         - Auth
       operationId: signupV1
+
+      security: []
 
       requestBody:
         description: signup
@@ -32,7 +37,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SingUpRequestBody'
+              $ref: '#/components/schemas/UserSchema'
             example:
               firstName: Burhanudin
               lastName: Rabbani
@@ -95,11 +100,12 @@ paths:
 
   /auth/sign-in:
     post:
-      summary: Sign in users
-      description: Sign in user with valid email and password
+      summary: Sign in
+      description: Authenticate a user with email and password.
       tags:
         - Auth
       operationId: signinV1
+      security: []
 
       requestBody:
         description: signin
@@ -120,16 +126,67 @@ paths:
               schema:
                 $ref: '#/components/schemas/AuthSuccessResponse'
 
-        '400':
-          description: Bad Request. Invalid email or password.
+        '401':
+          description: Unauthorized. Invalid email and password.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorMessage'
               example:
-                code: 400
-                status: BAD REQUEST.
-                message: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+                code: 401
+                status: UNAUTHORIZED.
+                message: Authentication failed. Please check your details and try again.
+
+        '408':
+          description: Request Time Out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 408
+                status: request time out.
+                message: Sorry, the connection timed out.  Please check your internet and try again.
+
+        '500':
+          description: Internal server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 500
+                status: INTERNAL SERVER ERROR.
+                message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
+
+  /auth/me:
+    get:
+      summary: Retrieve current user information
+      description: Returns detailed information about the currently authenticated user. This endpoint requires a valid access token and is commonly used to verify authentication status and obtain user profile data.
+      tags:
+        - Auth
+
+      operationId: meV1
+
+      responses:
+        '200':
+          description: Success user sign in
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Detail information of user
+                properties:
+                  code:
+                    type: number
+                    example: 200
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserSchema'
 
         '401':
           description: Unauthorized. Invalid email and password.
@@ -165,14 +222,25 @@ paths:
                 message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
 
 components:
+  securitySchemes:
+    JwtToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
-    SingUpRequestBody:
+    UserSchema:
       type: object
       required:
         - firstName
         - email
         - password
       properties:
+        id:
+          type: number
+          readOnly: true
+          example: 1
+
         firstName:
           type: string
           minLength: 3
@@ -206,10 +274,21 @@ components:
         password:
           type: string
           format: password
+          writeOnly: true
           minLength: 5
           maxLength: 100
           pattern: /^((?=.*[A-Za-z])(?=.*\d))(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/
           description: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+        createdDate:
+          type: string
+          format: date-time
+          readOnly: true
+
+        updatedDate:
+          type: string
+          format: date-time
+          readOnly: true
 
     SingInRequestBody:
       type: object
