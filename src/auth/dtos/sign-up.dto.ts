@@ -1,10 +1,11 @@
 import { z } from 'zod';
+import { Gender } from '../../users/users.entity';
 
 export const signUpSchema = z.object({
   firstName: z.string().min(3).max(100),
-  lastName: z.string().min(3).max(100).optional().nullable(),
+  lastName: z.string().min(3).max(100).optional(),
   dateOfBirth: z.iso.date().min(3).max(100).optional(),
-  gender: z.enum(['MALE', 'FEMALE']).optional(),
+  gender: z.enum(Gender).optional(),
   email: z.email().min(3).max(100),
   password: z
     .string()

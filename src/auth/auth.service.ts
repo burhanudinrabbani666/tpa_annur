@@ -12,7 +12,7 @@ export class AuthService {
     private readonly userService: UsersService,
   ) {}
 
-  public signUp(signUpDto: SignUpDto) {
-    return this.userService.createUser(signUpDto);
+  public async signUp(signUpDto: SignUpDto) {
+    const user = await this.userService.createUser(signUpDto);
   }
 }
