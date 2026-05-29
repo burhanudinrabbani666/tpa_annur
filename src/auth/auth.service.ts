@@ -11,7 +11,6 @@ import { SignInDto } from './dtos/sign-in.dto';
 import { HashingProviders } from './providers/hashing.providers';
 import { customErrorResponse } from '../common/error/errorResponse';
 import { MESSAGE401 } from '../common/error/errorMessage';
-import { User } from '../users/users.entity';
 import { JwtPayloadInterface } from './interface/jwt.interface';
 import { getReasonPhrase, StatusCodes } from 'http-status-codes';
 

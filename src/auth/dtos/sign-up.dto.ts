@@ -6,4 +6,5 @@ export const signUpSchema = UserSchema.omit({
   createdDate: true,
   updatedDate: true,
 });
+
 export type SignUpDto = z.infer<typeof signUpSchema>;

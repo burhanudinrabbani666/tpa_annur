@@ -221,6 +221,137 @@ paths:
                 status: INTERNAL SERVER ERROR.
                 message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
 
+  /santri:
+    get:
+      summary: Get all information about santri's
+      description: Return all information about santri's.
+      tags:
+        - Santri
+
+      operationId: santriV1
+
+      responses:
+        '200':
+          description: Success Get Santri's data
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Detail information of user
+                properties:
+                  code:
+                    type: number
+                    example: 200
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SantriObject'
+
+        '401':
+          description: Unauthorized. Invalid email and password.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 401
+                status: UNAUTHORIZED.
+                message: Authentication failed. Please check your details and try again.
+
+        '408':
+          description: Request Time Out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 408
+                status: request time out.
+                message: Sorry, the connection timed out.  Please check your internet and try again.
+
+        '500':
+          description: Internal server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 500
+                status: INTERNAL SERVER ERROR.
+                message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
+
+    post:
+      summary: Create new santri
+      description: Register a new Santri.
+      tags:
+        - Santri
+      operationId: createSantriV1
+
+      security: []
+
+      requestBody:
+        description: Create new santri
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SantriObject'
+
+      responses:
+        '201':
+          description: Success create new user and return accessToken
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessCreateResponse'
+
+        '400':
+          description: Bad Request. email or password not valid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 400
+                status: BAD REQUEST.
+                message: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+        '408':
+          description: Request Time Out
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 408
+                status: request time out.
+                message: Sorry, the connection timed out.  Please check your internet and try again.
+
+        '409':
+          description: Conflict Unique field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 409
+                status: CONFLICT.
+                message: Email already used
+
+        '500':
+          description: Internal server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorMessage'
+              example:
+                code: 500
+                status: INTERNAL SERVER ERROR.
+                message: Oh no! Something bad happened.  Please come back later when we fixed that problem. Thanks.
+
 components:
   securitySchemes:
     JwtToken:
@@ -334,3 +465,122 @@ components:
           type: string
           description: cause error and message
           example: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+    SantriObject:
+      type: object
+      description: Detail Information about santri
+      required:
+        - firstName
+        - lastName
+        - age
+        - level
+        - address
+      properties:
+        id:
+          type: number
+          format: int64
+          readOnly: true
+          example: 1
+        firstName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Burhanudin
+        lastName:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Rabbani
+        age:
+          type: number
+          format: int32
+          example: 23
+        level:
+          type: string
+          enum:
+            - iqro
+            - juz-amma
+            - quran
+          default: iqro
+          example: quran
+        address:
+          $ref: '#/components/schemas/AddressObject'
+        userId:
+          type: number
+          format: int
+          example: 1
+          readOnly: true
+        createdDate:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedDate:
+          type: string
+          format: date-time
+          readOnly: true
+
+    AddressObject:
+      type: object
+      required:
+        - village
+        - block
+        - rt
+        - rw
+      properties:
+        id:
+          type: number
+          format: int64
+          readOnly: true
+          example: 1
+        village:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Desa Budur
+        block:
+          type: string
+          minLength: 3
+          maxLength: 100
+          example: Sura
+        rt:
+          type: number
+          format: int
+          minLength: 3
+          maxLength: 100
+          example: 1
+        rw:
+          type: number
+          format: int
+          minLength: 3
+          maxLength: 100
+          example: 2
+        userId:
+          type: number
+          format: int
+          example: 1
+          readOnly: true
+        createdDate:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedDate:
+          type: string
+          format: date-time
+          readOnly: true
+
+    SuccessCreateResponse:
+      type: object
+      description: Response message return code, status and santri information.
+      properties:
+        code:
+          type: number
+          format: int
+          example: 201
+        status:
+          type: string
+          example: CREATED
+        data:
+          type: array
+          description: return array of Santri even its one created.
+          items:
+            $ref: '#/components/schemas/SantriObject'
