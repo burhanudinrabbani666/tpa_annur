@@ -32,7 +32,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthRequestBody'
+              $ref: '#/components/schemas/SingUpRequestBody'
 
       responses:
         '201':
@@ -100,7 +100,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthRequestBody'
+              $ref: '#/components/schemas/SingInRequestBody'
 
       responses:
         '200':
@@ -156,7 +156,49 @@ paths:
 
 components:
   schemas:
-    AuthRequestBody:
+    SingUpRequestBody:
+      type: object
+      required:
+        - firstName
+        - email
+        - password
+      properties:
+        firstName:
+          type: string
+          minLength: 3
+          maxLength: 100
+
+        lastName:
+          type: string
+          minLength: 3
+          maxLength: 100
+
+        dateOfBirth:
+          type: string
+          format: date-time
+          minLength: 3
+          maxLength: 100
+
+        gender:
+          type: string
+          minLength: 3
+          maxLength: 100
+
+        email:
+          type: string
+          format: email
+          minLength: 5
+          maxLength: 100
+
+        password:
+          type: string
+          format: password
+          minLength: 5
+          maxLength: 100
+          pattern: /^((?=.*[A-Za-z])(?=.*\d))(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/
+          description: password must be at least 8 characters long and contain at least one letter, one number, and one special character (@$!%*#?&).
+
+    SingInRequestBody:
       type: object
       properties:
         email:
