@@ -21,6 +21,6 @@ import { JwtModule } from '@nestjs/jwt';
     ConfigModule.forFeature(jwtConfig),
     JwtModule.registerAsync(jwtConfig.asProvider()),
   ],
-  exports: [HashingProviders],
+  exports: [HashingProviders, AuthService],
 })
 export class AuthModule {}

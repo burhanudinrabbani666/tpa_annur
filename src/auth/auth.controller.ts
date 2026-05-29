@@ -5,7 +5,6 @@ import {
   HttpCode,
   Post,
   Request,
-  UseGuards,
   UsePipes,
 } from '@nestjs/common';
 
@@ -14,12 +13,13 @@ import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe';
 import { AuthService } from './auth.service';
 import { type SignInDto, signInSchema } from './dtos/sign-in.dto';
 import { type Request as RequestExpress } from 'express';
-import { AuthGuard } from './auth.guard';
+import { Public } from '../public/public.decorator';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @Public()
   @Post('sign-up')
   @HttpCode(201)
   @UsePipes(new ZodValidationPipe(signUpSchema))
@@ -27,6 +27,7 @@ export class AuthController {
     return this.authService.signUp(signUpDto);
   }
 
+  @Public()
   @Post('sign-in')
   @HttpCode(200)
   @UsePipes(new ZodValidationPipe(signInSchema))
@@ -35,7 +36,6 @@ export class AuthController {
   }
 
   @Get('me')
-  @UseGuards(AuthGuard)
   public whoami(@Request() req: RequestExpress) {
     const { userJwt } = req;
     return this.authService.whoami(userJwt);
