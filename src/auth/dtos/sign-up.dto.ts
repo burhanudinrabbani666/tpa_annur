@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const signUpSchema = z.object({
   firstName: z.string().min(3).max(100),
   lastName: z.string().min(3).max(100).optional().nullable(),
-  birthOfDate: z.iso.date().min(3).max(100).optional(),
+  dateOfBirth: z.iso.date().min(3).max(100).optional(),
   gender: z.string().min(3).max(100).optional(),
   email: z.email().min(3).max(100),
   password: z
