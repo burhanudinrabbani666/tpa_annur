@@ -3,6 +3,7 @@ import { Repository } from 'typeorm';
 import { User } from './users.entity';
 import { SignUpDto } from '../auth/dtos/sign-up.dto';
 import { InjectRepository } from '@nestjs/typeorm';
+import { CreateUserProviders } from './providers/create-user.providers';
 
 @Injectable()
 export class UsersService {
@@ -12,13 +13,14 @@ export class UsersService {
      */
     @InjectRepository(User)
     private readonly userRepository: Repository<User>,
+
+    /**
+     * Inject createUserProviders
+     */
+    private createUserProviders: CreateUserProviders,
   ) {}
 
   public createUser(SignUpDto: SignUpDto) {
-    /**
-     * 1. Create Hash password
-     * 2. save to database
-     * 3. return JWT
-     */
+    return this.createUserProviders.createUser(SignUpDto);
   }
 }
